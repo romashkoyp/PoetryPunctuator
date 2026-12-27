@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пунктуация стихов</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link visually-hidden">Перейти к рабочему полю</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">¶</div>
+      <div>
+        <h1>Пунктуация стихов</h1>
+        <p class="subtitle">Бережная расстановка знаков препинания в русской поэзии</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+    <form id="correct-form" class="controls-bar" novalidate>
+      <fieldset class="mode-group">
+        <legend class="visually-hidden">Режим исправления пунктуации</legend>
+        <div class="segmented" role="presentation">
+          <input type="radio" id="mode-gentle" name="mode" value="gentle" checked>
+          <label for="mode-gentle">
+            <span>Бережный режим</span>
+          </label>
+          <input type="radio" id="mode-full" name="mode" value="full">
+          <label for="mode-full">
+            <span>Полная расстановка</span>
+          </label>
+        </div>
+        <p class="mode-hint" id="mode-hint">
+          Сохраняет ваши «!», «?», «...» и «—», исправляет запятые, точки, двоеточия.
+        </p>
+      </fieldset>
+    </form>
+
+    <div class="panes">
+      <section class="pane pane-input" aria-labelledby="input-heading">
+        <div class="pane-header">
+          <h2 id="input-heading">Исходный файл</h2>
+          <button type="button" id="clear-btn" class="btn btn-ghost">Очистить</button>
+        </div>
+
+        <div id="file-picker-box" class="file-picker-box">
+          <div class="file-picker-row">
+            <span class="picker-label">Файлы Word или TXT (один или несколько):</span>
+            <button type="button" id="pick-files-btn" class="btn btn-secondary">
+              Выбрать файлы (.docx, .txt)
+            </button>
+            <input type="file" id="browser-file-input" accept=".docx,.txt" multiple hidden>
+          </div>
+
+          <ul id="file-queue" class="file-queue" hidden aria-label="Выбранные файлы"></ul>
+        </div>
+
+        <div id="source-text-view" class="source-surface" hidden>
+          <pre id="source-preview" class="poem-preview" tabindex="0" role="region" aria-label="Текст исходного файла"></pre>
+        </div>
+
+        <div class="pane-footer">
+          <button type="submit" form="correct-form" id="submit-btn" class="btn btn-primary">
+            Исправить пунктуацию
+          </button>
+          <span class="footer-note">Слова, рифмы и переносы строк никогда не изменяются.</span>
+        </div>
+      </section>
+
+      <section class="pane pane-output" aria-labelledby="output-heading">
+        <div class="pane-header">
+          <h2 id="output-heading">Результат</h2>
+          <label for="highlight-toggle" id="highlight-toggle-label" class="check-label check-compact">
+            <input type="checkbox" id="highlight-toggle" checked>
+            <span>Подсветка правок</span>
+          </label>
+        </div>
+
+        <div id="diff-legend" class="diff-legend" hidden aria-label="Обозначения подсветки">
+          <span class="legend-item"><mark class="diff-added">,</mark> добавлено</span>
+          <span class="legend-item"><mark class="diff-replaced">;</mark> заменено</span>
+          <span class="legend-item"><del class="diff-removed">!</del> убрано</span>
+        </div>
+
+        <div id="output-text-view" class="output-surface">
+          <div id="output-placeholder" class="output-placeholder">
+            Выберите файл .docx или .txt, чтобы увидеть результат.
+          </div>
+          <pre id="output-preview" class="poem-preview" hidden tabindex="0" role="region" aria-label="Исправленный текст с подсветкой отличий"></pre>
+        </div>
+
+        <div id="output-files-view" class="output-files" hidden aria-label="Результаты обработки файлов"></div>
+
+        <div class="pane-footer output-footer">
+          <div class="stats-bar" id="stats-bar" role="status" aria-live="polite"></div>
+          <div class="output-actions">
+            <button type="button" id="copy-btn" class="btn btn-secondary" disabled>Копировать</button>
+            <button type="button" id="save-docx-btn" class="btn btn-secondary" disabled>Сохранить .docx</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="sr-live visually-hidden" id="live-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+# ==============================================================================
+# Secrets & Credentials (100% ignored by git, agents, and gortex)
+# ==============================================================================
+secrets/
+**/secrets/
+*.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+*.key
+key.json
+*service-account*.json
+app/google-services.json
+GoogleService-Info.plist
+local.properties
+gradle.properties
+.firebaserc
+firebase.json
+remote-config.json
+
+# ==============================================================================
+# Media: Images, Video & Audio (SVG and code-related images are exceptions)
+# ==============================================================================
+# Images (*.svg is intentionally NOT ignored)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.heic
+*.heif
+*.avif
+*.ico
+*.psd
+*.ai
+*.raw
+*.dng
+
+# Video
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wmv
+*.flv
+*.m4v
+*.3gp
+
+# Audio
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.flac
+*.aac
+*.wma
+*.opus
+*.aiff
+
+# Files
+*.docx
+*.txt
+
+# Exceptions: code-related images (app resources, icons, web public/src assets)
+!**/res/mipmap*/**/*.png
+!**/res/mipmap*/**/*.webp
+!**/res/drawable*/**/*.png
+!**/res/drawable*/**/*.webp
+!**/src/main/res/**/*.png
+!**/src/main/res/**/*.webp
+!**/src/main/assets/**/*.png
+!**/src/main/assets/**/*.webp
+!**/public/**/*.png
+!**/public/**/*.webp
+!**/public/**/*.ico
+!**/src/assets/**/*.png
+!**/src/assets/**/*.webp
+!**/src/assets/**/*.ico
+!**/app/favicon.ico
+!**/app/icon.png
+!**/app/apple-icon.png
+
+# ==============================================================================
+# Store, Analytics & Generated Project Outputs
+# ==============================================================================
+/play-store/graphics/
+/play-store/screenshots/
+/play-store/videos/
+/analytics/data/
+/analytics/output/
+publish_on_google_play.md
+invite-msg.md
+
+# ==============================================================================
+# Android / Gradle / Kotlin / JVM
+# ==============================================================================
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ==============================================================================
+# Node.js / Web / Next.js
+# ==============================================================================
+node_modules/
+.next/
+dist/
+out/
+.turbo/
+
+# ==============================================================================
+# Gortex (local code-intelligence index)
+# ==============================================================================
+.gortex/
+.gortex.yaml
+.agents/skills/gortex-*
+
+# ==============================================================================
+# Local Models & Benchmark Caches
+# ==============================================================================
+models/
+benchmark/models_cache/
+benchmark/data/
+*.onnx
+*.onnx_data
+
+# ==============================================================================
+# OS & IDE
+# ==============================================================================
+.DS_Store
+Thumbs.db
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
