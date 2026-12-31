@@ -3,11 +3,13 @@
 **100% local, offline (ZDR) punctuation corrector for Russian poetry** on Windows 11.  
 Runs without internet access, GPU, or Python installation — built for standard laptops (including **8 GB RAM**).
 
+**Download:** [Latest Windows release](https://github.com/romashkoyp/PoetryPunctuator/releases/latest)
+
 ---
 
 ## Quick Start
 
-1. **Install or extract:** Run the single-file Windows installer (`dist/installer/PoetryPunctuator-Setup-0.2.1.exe`, per-user install, no admin rights required) — or copy the portable folder `dist/PoetryPunctuator/` to any convenient location (Desktop, Documents, or a USB drive).
+1. **Download & install (or extract):** Download the single-file Windows installer from [GitHub Releases](https://github.com/romashkoyp/PoetryPunctuator/releases/latest) (or run a locally built `dist/installer/PoetryPunctuator-Setup-0.2.1.exe`, per-user install, no admin rights required) — or copy the portable folder `dist/PoetryPunctuator/` to any convenient location (Desktop, Documents, or a USB drive).
 2. Launch **Пунктуация стихов (PoetryPunctuator)** from the Start Menu/Desktop shortcut or double-click **`PoetryPunctuator.exe`** — no internet connection is required even on first launch (or run `.\.venv\Scripts\python.exe main.py` from source).
 3. Choose a correction mode:
    - **Gentle Mode (`Бережный режим`, default, left)** — preserves your authorial `!`, `?`, `...`, and `—` while fixing commas, periods, and colons.
@@ -29,7 +31,7 @@ Runs without internet access, GPU, or Python installation — built for standard
 Dataset: 40 modern-orthography poems (`614` lines, `2,767` words, all 8 punctuation classes). Full report: [`benchmark/results/yesenin_benchmark.md`](benchmark/results/yesenin_benchmark.md).
 
 | Model | Disk Size | Peak RSS | Median / Poem | Word/Line Lock | Strict F1 (`strip_all`) | Soft F1 (`strip_all`) | Gentle Mode (`draft`) |
-|---|---:|---:|---:|:---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | :---: | ---: | ---: | ---: |
 | `RUPunct_small` (INT8) | 30.2 MB | 148.0 MB | 0.007 s | 100%/100% | 0.5115 | 0.5439 | — |
 | `Horizon-Labs small` (INT8) | 288.8 MB | 612.3 MB | 0.116 s | 100%/100% | 0.5798 | 0.6067 | — |
 | `RUPunct_big` (FP32) | 681.8 MB | 1134.6 MB | 0.158 s | 100%/100% | 0.6131 | 0.6724 | 0.6781 |
